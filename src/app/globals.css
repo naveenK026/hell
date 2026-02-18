@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* SourceCentral Color Palette - Nature-Tech Minimalist */
+@theme inline {
+  --color-cream: #FDFCF8;
+  --color-sand: #F3F1E6;
+  --color-forest: #0F3D39;
+  --color-sage: #4A6C6F;
+  --color-charcoal: #1A1A1A;
+  --color-slate: #4B5563;
+  --color-success: #10B981;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
