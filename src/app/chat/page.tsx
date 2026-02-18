@@ -84,10 +84,15 @@ export default function ChatPage() {
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: '',
+        content: '...',
         role: 'assistant',
       }
-      setMessages((prev) => [...prev, assistantMessage])
+      console.log('[Chat] Adding assistant message placeholder:', assistantMessage)
+      setMessages((prev) => {
+        const updated = [...prev, assistantMessage]
+        console.log('[Chat] Messages updated, total:', updated.length)
+        return updated
+      })
 
       const reader = response.body?.getReader()
       const decoder = new TextDecoder()
@@ -101,19 +106,23 @@ export default function ChatPage() {
         const { done, value } = await reader.read()
         if (done) {
           console.log('[Chat] Stream complete. Total length:', fullMessage.length)
+          console.log('[Chat] Final message:', fullMessage.substring(0, 100))
           break
         }
 
-        const chunk = decoder.decode(value)
-        console.log('[Chat] Received chunk:', chunk.length, 'bytes')
-        // The toTextStreamResponse returns plain text chunks
+        const chunk = decoder.decode(value, { stream: true })
+        console.log('[Chat] Received chunk:', chunk.length, 'bytes, content:', chunk.substring(0, 50))
         fullMessage += chunk
 
+        // Update state with the new content
         setMessages((prev) => {
           const updated = [...prev]
-          updated[updated.length - 1] = {
-            ...updated[updated.length - 1],
-            content: fullMessage,
+          const lastMsg = updated[updated.length - 1]
+          if (lastMsg && lastMsg.role === 'assistant') {
+            updated[updated.length - 1] = {
+              ...lastMsg,
+              content: fullMessage,
+            }
           }
           return updated
         })

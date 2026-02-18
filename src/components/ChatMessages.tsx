@@ -14,14 +14,14 @@ interface ChatMessagesProps {
 
 export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
   return (
-    <div className="flex flex-col space-y-4 flex-1 overflow-y-auto pr-2">
+    <div className="flex flex-col space-y-4 flex-1 overflow-y-auto pr-2 w-full">
       {messages.map((message, index) => (
         <motion.div
           key={message.id || index}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: index * 0.05 }}
-          className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+          className={`flex w-full ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
         >
           <div
             className={`max-w-xs lg:max-w-md xl:max-w-lg px-4 py-3 rounded-lg ${
@@ -30,7 +30,7 @@ export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
                 : 'bg-[#F3F1E6] text-[#1A1A1A] rounded-bl-none border border-[#E6E4D9]'
             }`}
           >
-            <p className="text-sm whitespace-pre-wrap break-words">
+            <p className="whitespace-pre-wrap break-words leading-relaxed">
               {message.content}
             </p>
           </div>
