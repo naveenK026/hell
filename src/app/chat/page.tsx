@@ -22,6 +22,7 @@ export default function ChatPage() {
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const assistantMessageIdRef = useRef<string | null>(null)
 
   useEffect(() => {
     const email = localStorage.getItem('userEmail')
@@ -82,15 +83,17 @@ export default function ChatPage() {
         throw new Error(`HTTP ${response.status}: ${text}`)
       }
 
+      const assistantId = `${Date.now() + 1}`
+      assistantMessageIdRef.current = assistantId
       const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: '...',
+        id: assistantId,
+        content: '',
         role: 'assistant',
       }
-      console.log('[Chat] Adding assistant message placeholder:', assistantMessage)
+      console.log('[Chat] Adding assistant message:', assistantMessage)
       setMessages((prev) => {
         const updated = [...prev, assistantMessage]
-        console.log('[Chat] Messages updated, total:', updated.length)
+        console.log('[Chat] State updated with assistant message, total messages:', updated.length, 'assistant id:', assistantId)
         return updated
       })
 
@@ -105,24 +108,29 @@ export default function ChatPage() {
       while (true) {
         const { done, value } = await reader.read()
         if (done) {
-          console.log('[Chat] Stream complete. Total length:', fullMessage.length)
-          console.log('[Chat] Final message:', fullMessage.substring(0, 100))
+          console.log('[Chat] Stream complete. Total content length:', fullMessage.length)
+          console.log('[Chat] Final content:', fullMessage.substring(0, 150))
           break
         }
 
         const chunk = decoder.decode(value, { stream: true })
-        console.log('[Chat] Received chunk:', chunk.length, 'bytes, content:', chunk.substring(0, 50))
+        if (!chunk) continue
+
+        console.log('[Chat] Received chunk:', chunk.length, 'bytes')
         fullMessage += chunk
 
-        // Update state with the new content
+        // Update message using ID reference to avoid closure issues
         setMessages((prev) => {
           const updated = [...prev]
-          const lastMsg = updated[updated.length - 1]
-          if (lastMsg && lastMsg.role === 'assistant') {
-            updated[updated.length - 1] = {
-              ...lastMsg,
+          const messageIndex = updated.findIndex((m) => m.id === assistantId)
+          if (messageIndex >= 0) {
+            updated[messageIndex] = {
+              ...updated[messageIndex],
               content: fullMessage,
             }
+            console.log('[Chat] Updated message at index', messageIndex, 'content length:', fullMessage.length)
+          } else {
+            console.warn('[Chat] Could not find message with ID:', assistantId)
           }
           return updated
         })
