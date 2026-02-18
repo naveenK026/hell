@@ -63,6 +63,9 @@ const marketPrices: Record<string, { price: number; change: number; unit: string
 export async function POST(req: Request) {
   const { messages } = await req.json()
 
+  console.log('[Chat API] Received messages:', messages.length)
+  console.log('[Chat API] Last message:', messages[messages.length - 1]?.content.substring(0, 50))
+
   // Enhance system context with data from mock databases
   const systemContext = `You are SourceCentral, an AI-powered intelligent sourcing assistant for imports from India.
 Your role is to help buyers find verified suppliers, analyze tariffs, negotiate prices, and understand market conditions.
@@ -84,6 +87,9 @@ Current market prices:
 When users ask about suppliers, tariffs, or market intelligence, reference this data.
 Be specific with ratings, lead times, and certifications. Provide actionable sourcing strategies.`
 
+  console.log('[Chat API] System prompt ready')
+  console.log('[Chat API] Creating stream with openai model...')
+
   const result = streamText({
     model: openai('gpt-4o-mini'),
     system: systemContext,
@@ -93,5 +99,8 @@ Be specific with ratings, lead times, and certifications. Provide actionable sou
     })),
   })
 
+  console.log('[Chat API] Stream created, returning response')
+
+  // Use toTextStreamResponse which returns a proper streaming Response
   return result.toTextStreamResponse()
 }

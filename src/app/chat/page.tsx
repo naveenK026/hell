@@ -48,11 +48,13 @@ export default function ChatPage() {
       role: 'user',
     }
 
+    console.log('[Chat] Sending message:', input)
     setMessages((prev) => [...prev, userMessage])
     setInput('')
     setIsLoading(true)
 
     try {
+      console.log('[Chat] Fetching /api/chat...')
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -61,11 +63,12 @@ export default function ChatPage() {
         }),
       })
 
-      if (!response.ok) throw new Error('Failed to send message')
+      console.log('[Chat] Response status:', response.status, response.ok)
 
-      const reader = response.body?.getReader()
-      const decoder = new TextDecoder()
-      let fullMessage = ''
+      if (!response.ok) {
+        const text = await response.text()
+        throw new Error(`HTTP ${response.status}: ${text}`)
+      }
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -74,12 +77,26 @@ export default function ChatPage() {
       }
       setMessages((prev) => [...prev, assistantMessage])
 
-      while (reader) {
+      const reader = response.body?.getReader()
+      const decoder = new TextDecoder()
+      let fullMessage = ''
+
+      if (!reader) throw new Error('No reader available')
+
+      console.log('[Chat] Starting to read stream...')
+
+      while (true) {
         const { done, value } = await reader.read()
-        if (done) break
+        if (done) {
+          console.log('[Chat] Stream complete. Total length:', fullMessage.length)
+          break
+        }
 
         const chunk = decoder.decode(value)
+        console.log('[Chat] Received chunk:', chunk.length, 'bytes')
+        // The toTextStreamResponse returns plain text chunks
         fullMessage += chunk
+
         setMessages((prev) => {
           const updated = [...prev]
           updated[updated.length - 1] = {
@@ -90,10 +107,10 @@ export default function ChatPage() {
         })
       }
     } catch (error) {
-      console.error('Error:', error)
+      console.error('[Chat] Error:', error)
       const errorMessage: Message = {
         id: (Date.now() + 2).toString(),
-        content: 'Sorry, there was an error. Please try again.',
+        content: `Sorry, there was an error: ${error instanceof Error ? error.message : 'Unknown error'}`,
         role: 'assistant',
       }
       setMessages((prev) => [...prev, errorMessage])
