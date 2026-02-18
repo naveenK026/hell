@@ -161,7 +161,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Chat Messages */}
-                <div className="space-y-4 mb-6 h-48">
+                <div className="space-y-4 mb-6 max-h-80 overflow-y-auto pr-2">
                   {/* User Message */}
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}

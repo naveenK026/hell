@@ -4,10 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* SourceCentral Color Palette - Nature-Tech Minimalist */
+/* SourceCentral Color Palette - New Nature (Cohere Aesthetic) */
 @theme inline {
   --color-cream: #FDFCF8;
-  --color-sand: #F3F1E6;
+  --color-sand: #E6E4D9;
   --color-forest: #0F3D39;
   --color-sage: #4A6C6F;
   --color-charcoal: #1A1A1A;

@@ -51,8 +51,8 @@ export default function DashboardPage() {
             <Link href="/dashboard" className="text-[#4B5563] hover:text-[#1A1A1A]">
               Dashboard
             </Link>
-            <Link href="#" className="text-[#4B5563] hover:text-[#1A1A1A]">
-              Suppliers
+            <Link href="/chat" className="text-[#4B5563] hover:text-[#1A1A1A]">
+              Sourcing Intelligence
             </Link>
             <Link href="#" className="text-[#4B5563] hover:text-[#1A1A1A]">
               RFQs
@@ -93,8 +93,8 @@ export default function DashboardPage() {
               <Link href="/dashboard" className="block text-[#4B5563] hover:text-[#1A1A1A]">
                 Dashboard
               </Link>
-              <Link href="#" className="block text-[#4B5563] hover:text-[#1A1A1A]">
-                Suppliers
+              <Link href="/chat" className="block text-[#4B5563] hover:text-[#1A1A1A]">
+                Sourcing Intelligence
               </Link>
               <Link href="#" className="block text-[#4B5563] hover:text-[#1A1A1A]">
                 RFQs

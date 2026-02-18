@@ -2,98 +2,116 @@
 
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Menu } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 /**
- * Header component for SourceCentral
- * Includes navigation links and auth buttons
- * Uses Nature-Tech Minimalist design (Cohere-inspired)
+ * Header component - Sticky navbar with Cohere aesthetic
+ * Features: Serif/Sans split logo, backdrop blur, minimal design
  */
 export function Header() {
+  const [isOpen, setIsOpen] = useState(false)
+
   return (
-    <motion.header 
+    <motion.header
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-50"
+      transition={{ duration: 0.6 }}
+      className="sticky top-0 z-50 backdrop-blur-md bg-[#FDFCF8]/80 border-b border-[#E6E4D9]"
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center space-x-3">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#0F3D39] to-[#4A6C6F] rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">SC</span>
-          </div>
-          <div className="flex items-baseline space-x-0">
-            <span className="font-serif font-bold text-lg text-[#1A1A1A]">Source</span>
-            <span className="font-sans font-bold text-lg text-[#0F3D39]">Central</span>
-          </div>
-        </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="flex items-center gap-0"
+            >
+              <span className="text-2xl font-playfair font-bold text-[#0F3D39]">Source</span>
+              <span className="text-2xl font-inter font-semibold text-[#1A1A1A]">Central</span>
+            </motion.div>
+          </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          <Link href="#features" className="text-[#4B5563] hover:text-[#0F3D39] transition-colors font-medium">
-            Features
-          </Link>
-          <Link href="#intelligence" className="text-[#4B5563] hover:text-[#0F3D39] transition-colors font-medium">
-            Intelligence
-          </Link>
-          <Link href="#pricing" className="text-[#4B5563] hover:text-[#0F3D39] transition-colors font-medium">
-            Pricing
-          </Link>
-          <Link href="#about" className="text-[#4B5563] hover:text-[#0F3D39] transition-colors font-medium">
-            About
-          </Link>
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-8">
+            <Link href="#intelligence" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
+              Intelligence
+            </Link>
+            <Link href="#comparison" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
+              Why Us
+            </Link>
+            <Link href="#pricing" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
+              Pricing
+            </Link>
+            <Link href="#about" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
+              About
+            </Link>
+          </nav>
+
+          {/* Desktop CTA Buttons */}
+          <div className="hidden md:flex items-center gap-4">
+            <Link href="/login">
+              <Button variant="ghost" className="text-[#1A1A1A] hover:text-[#0F3D39]">
+                Sign In
+              </Button>
+            </Link>
+            <Link href="/signup?role=buyer">
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button className="bg-[#0F3D39] hover:bg-[#0F3D39]/90 text-white">
+                  Start Free
+                </Button>
+              </motion.div>
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2"
+          >
+            {isOpen ? (
+              <X className="h-6 w-6 text-[#1A1A1A]" />
+            ) : (
+              <Menu className="h-6 w-6 text-[#1A1A1A]" />
+            )}
+          </button>
         </div>
 
-        {/* Auth Buttons - Desktop */}
-        <div className="hidden md:flex items-center space-x-3">
-          <Link href="/login">
-            <Button 
-              variant="ghost" 
-              className="text-[#4B5563] hover:text-[#0F3D39] hover:bg-[#F3F1E6]"
-            >
-              Login
-            </Button>
-          </Link>
-          <Link href="/signup">
-            <Button 
-              className="bg-[#0F3D39] hover:bg-[#0F3D39]/90 text-white font-semibold"
-            >
-              Start Sourcing Free
-            </Button>
-          </Link>
-        </div>
-
-        {/* Mobile Menu */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-5 w-5 text-[#0F3D39]" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuItem asChild>
-              <Link href="#features">Features</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="#intelligence">Intelligence</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="#pricing">Pricing</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="#about">About</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/login">Login</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link href="/signup">Sign Up</Link>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </nav>
+        {/* Mobile Navigation */}
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="md:hidden pb-4 space-y-2"
+          >
+            <Link href="#intelligence" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
+              Intelligence
+            </Link>
+            <Link href="#comparison" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
+              Why Us
+            </Link>
+            <Link href="#pricing" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
+              Pricing
+            </Link>
+            <Link href="#about" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
+              About
+            </Link>
+            <div className="flex gap-2 px-4 pt-2">
+              <Link href="/login" className="flex-1">
+                <Button variant="outline" className="w-full">
+                  Sign In
+                </Button>
+              </Link>
+              <Link href="/signup?role=buyer" className="flex-1">
+                <Button className="w-full bg-[#0F3D39] text-white">
+                  Start Free
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </div>
     </motion.header>
   )
 }
