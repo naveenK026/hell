@@ -55,13 +55,25 @@ export default function ChatPage() {
 
     try {
       console.log('[Chat] Fetching /api/chat...')
-      const response = await fetch('/api/chat', {
+      let response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: [...messages, userMessage],
         }),
       })
+
+      // If /api/chat fails (e.g., no API key), try the simple chat endpoint
+      if (!response.ok) {
+        console.log('[Chat] /api/chat failed, trying /api/simple-chat')
+        response = await fetch('/api/simple-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [...messages, userMessage],
+          }),
+        })
+      }
 
       console.log('[Chat] Response status:', response.status, response.ok)
 
