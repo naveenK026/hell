@@ -13,6 +13,12 @@
   --color-charcoal: #1A1A1A;
   --color-slate: #4B5563;
   --color-success: #10B981;
+  
+  /* Gradient backgrounds */
+  --gradient-warm: linear-gradient(135deg, #FDFCF8 0%, #F5E6D3 50%, #E6D4B8 100%);
+  --gradient-cool: linear-gradient(135deg, #FDFCF8 0%, #E8F0ED 50%, #D4E3DD 100%);
+  --gradient-accent: linear-gradient(135deg, #0F3D39 0%, #4A6C6F 100%);
+  --gradient-rainbow-soft: linear-gradient(135deg, #FDE8D9 0%, #E6D9D9 25%, #D9E6E0 50%, #D9E6F5 75%, #E6D9F0 100%);
 }
 
 @theme inline {

@@ -2,16 +2,17 @@
 
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, ChevronDown } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 
 /**
  * Header component - Sticky navbar with Cohere aesthetic
- * Features: Serif/Sans split logo, backdrop blur, minimal design
+ * Features: Serif/Sans split logo, backdrop blur, minimal design, Resources dropdown
  */
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const [resourcesOpen, setResourcesOpen] = useState(false)
 
   return (
     <motion.header
@@ -44,6 +45,32 @@ export function Header() {
             <Link href="#pricing" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
               Pricing
             </Link>
+            {/* Resources Dropdown */}
+            <div className="relative group">
+              <button className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
+                Resources
+                <ChevronDown className="h-4 w-4" />
+              </button>
+              <div className="absolute left-0 mt-0 w-48 bg-white border border-[#E6E4D9] rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="py-2">
+                  <Link href="/blog" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] text-sm">
+                    Blog & Articles
+                  </Link>
+                  <Link href="/guides" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] text-sm">
+                    Sourcing Guides
+                  </Link>
+                  <Link href="/faq" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] text-sm">
+                    FAQ
+                  </Link>
+                  <Link href="/help" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] text-sm">
+                    Help Center
+                  </Link>
+                  <Link href="/templates" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] text-sm">
+                    Templates & Tools
+                  </Link>
+                </div>
+              </div>
+            </div>
             <Link href="#about" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
               About
             </Link>
@@ -94,6 +121,35 @@ export function Header() {
             <Link href="#pricing" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
               Pricing
             </Link>
+            {/* Mobile Resources Menu */}
+            <div>
+              <button 
+                onClick={() => setResourcesOpen(!resourcesOpen)}
+                className="w-full text-left px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded flex items-center justify-between"
+              >
+                Resources
+                <ChevronDown className={`h-4 w-4 transition-transform ${resourcesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {resourcesOpen && (
+                <div className="pl-4 space-y-1">
+                  <Link href="/blog" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded text-sm">
+                    Blog & Articles
+                  </Link>
+                  <Link href="/guides" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded text-sm">
+                    Sourcing Guides
+                  </Link>
+                  <Link href="/faq" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded text-sm">
+                    FAQ
+                  </Link>
+                  <Link href="/help" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded text-sm">
+                    Help Center
+                  </Link>
+                  <Link href="/templates" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded text-sm">
+                    Templates & Tools
+                  </Link>
+                </div>
+              )}
+            </div>
             <Link href="#about" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
               About
             </Link>

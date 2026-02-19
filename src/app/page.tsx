@@ -15,11 +15,11 @@ import Link from 'next/link'
  */
 export default function Home() {
   return (
-    <div className="w-full bg-[#FDFCF8]">
+    <div className="w-full bg-gradient-to-br from-[#FDFCF8] via-[#F5E6D3] to-[#E6D4B8]">
       <Header />
 
       {/* Hero Section */}
-      <section className="relative pt-20 pb-24 sm:pt-32 lg:pt-40 bg-gradient-to-b from-[#FDFCF8] via-white to-[#FDFCF8]">
+      <section className="relative pt-20 pb-24 sm:pt-32 lg:pt-40 bg-gradient-to-b from-transparent via-[#FDE8D9]/30 to-[#D9E6F5]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Headline & CTA */}
@@ -175,7 +175,7 @@ export default function Home() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border border-white text-white hover:bg-white/10 font-semibold px-8"
+                className="border border-[#0F3D39] text-[#0F3D39] hover:bg-[#0F3D39]/5 font-semibold px-8"
               >
                 List Factory
               </Button>
