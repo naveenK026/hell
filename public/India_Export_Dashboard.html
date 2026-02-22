@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Export Intelligence Dashboard 2024-25</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-light: #1a2f45;
+    --saffron: #FF9933;
+    --green: #138808;
+    --teal: #0891B2;
+    --purple: #7C3AED;
+    --red: #DC2626;
+    --gold: #F59E0B;
+    --white: #FFFFFF;
+    --ice: #F0F6FF;
+    --slate: #64748B;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --muted: #94A3B8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--navy);
+    border-bottom: 2px solid var(--saffron);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.5rem 0.9rem 0;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    margin-right: 1.5rem;
+  }
+
+  .india-flag {
+    display: flex;
+    flex-direction: column;
+    width: 28px;
+    height: 20px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .flag-saffron { background: #FF9933; flex: 1; }
+  .flag-white { background: white; flex: 1; display: flex; align-items: center; justify-content: center; }
+  .flag-green { background: #138808; flex: 1; }
+  .ashoka { font-size: 8px; color: #000080; }
+
+  .nav-brand h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .nav-brand span {
+    font-size: 0.65rem;
+    color: var(--saffron);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: -2px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    flex: 1;
+  }
+
+  .nav-tab {
+    padding: 1.1rem 1.2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--white); }
+  .nav-tab.active {
+    color: var(--saffron);
+    border-bottom-color: var(--saffron);
+  }
+
+  .nav-badge {
+    background: var(--saffron);
+    color: var(--navy);
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 10px;
+    margin-left: 4px;
+  }
+
+  /* HERO STRIP */
+  .hero-strip {
+    background: linear-gradient(135deg, var(--navy-light) 0%, #0a2540 100%);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255,153,51,0.2);
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .kpi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1rem 1.4rem;
+    flex: 1;
+    min-width: 150px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .kpi-card:hover {
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-1px);
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .kpi-card.orange::before { background: var(--saffron); }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.teal::before { background: var(--teal); }
+  .kpi-card.purple::before { background: var(--purple); }
+  .kpi-card.gold::before { background: var(--gold); }
+
+  .kpi-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .kpi-card.orange .kpi-val { color: var(--saffron); }
+  .kpi-card.green .kpi-val { color: #4ADE80; }
+  .kpi-card.teal .kpi-val { color: #67E8F9; }
+  .kpi-card.purple .kpi-val { color: #C4B5FD; }
+  .kpi-card.gold .kpi-val { color: var(--gold); }
+
+  .kpi-label { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-sub { font-size: 0.68rem; color: rgba(255,255,255,0.35); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+
+  /* PAGE CONTENT */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .content { padding: 1.5rem 2rem; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .section-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+
+  /* CHART CARDS */
+  .chart-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .chart-card.dark {
+    background: var(--navy-light);
+    border-color: rgba(255,255,255,0.07);
+    color: var(--white);
+  }
+  .chart-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+  }
+  .chart-card.dark .chart-title { color: rgba(255,255,255,0.8); }
+  .chart-sub {
+    font-size: 0.68rem;
+    color: var(--slate);
+    margin-bottom: 1rem;
+  }
+  .chart-card.dark .chart-sub { color: rgba(255,255,255,0.4); }
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap.tall { height: 340px; }
+  .chart-wrap.short { height: 200px; }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+  .data-table thead th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+  }
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .data-table tbody tr:hover { background: #F8FBFF; }
+  .data-table tbody tr.tier1 { background: #FFFBF0; }
+  .data-table tbody tr.tier1:hover { background: #FFF5D6; }
+  .data-table td {
+    padding: 0.55rem 0.8rem;
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge.red { background: #FEE2E2; color: #DC2626; }
+  .badge.green { background: #DCFCE7; color: #16A34A; }
+  .badge.orange { background: #FFF7ED; color: #EA580C; }
+  .badge.blue { background: #EFF6FF; color: #2563EB; }
+  .badge.gold { background: #FFFBEB; color: #B45309; }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .rank-badge.tier1 { background: var(--saffron); color: var(--navy); }
+  .rank-badge.tier2 { background: var(--navy); color: var(--white); }
+  .rank-badge.tier3 { background: var(--border); color: var(--slate); }
+
+  .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: -1px; }
+  .progress-bar {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    width: 80px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  /* INDUSTRY CARDS */
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .industry-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .industry-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+  .industry-card.active {
+    border-color: var(--saffron);
+    box-shadow: 0 0 0 2px rgba(255,153,51,0.2);
+  }
+  .industry-card .accent-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+  .industry-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    margin-top: 0.4rem;
+  }
+  .industry-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  .industry-meta-item { font-size: 0.7rem; color: var(--slate); }
+  .industry-meta-item strong { color: var(--text); font-size: 0.8rem; }
+  .industry-progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+  .progress-bar-wide {
+    background: #F1F5F9;
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-fill-wide {
+    height: 100%;
+    border-radius: 6px;
+  }
+
+  /* OPPORTUNITY GAP */
+  .gap-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .gap-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+  .filter-btn.active { background: var(--saffron); border-color: var(--saffron); color: var(--navy); }
+
+  /* INSIGHT BOXES */
+  .insight-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .insight-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--saffron);
+  }
+  .insight-box.green-border { border-left-color: var(--green); }
+  .insight-box.teal-border { border-left-color: var(--teal); }
+  .insight-box.purple-border { border-left-color: var(--purple); }
+  .insight-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--white); letter-spacing: 1px; }
+  .insight-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .insight-change { font-size: 0.7rem; color: #4ADE80; font-family: 'JetBrains Mono', monospace; }
+  .insight-change.neg { color: #F87171; }
+
+  /* QUADRANT */
+  .quadrant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    height: 400px;
+  }
+  .quadrant {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+  }
+  .q-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .q-item {
+    font-size: 0.72rem;
+    padding: 3px 0;
+    color: var(--text);
+  }
+  .q1 { background: #E8F5E9; border-radius: 0 12px 0 0; }
+  .q2 { background: #FFF3E0; border-radius: 12px 0 0 0; }
+  .q3 { background: #FAFAFA; border-radius: 0 0 0 12px; }
+  .q4 { background: #E3F2FD; border-radius: 0 0 12px 0; }
+  .q1 .q-label { color: #2E7D32; }
+  .q2 .q-label { color: #E65100; }
+  .q3 .q-label { color: #78909C; }
+  .q4 .q-label { color: #1565C0; }
+
+  /* ROADMAP */
+  .roadmap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .roadmap-phase {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .phase-header {
+    padding: 1rem 1.2rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .phase-body {
+    background: var(--white);
+    padding: 1rem 1.2rem;
+  }
+  .phase-item {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding: 0.4rem 0;
+    font-size: 0.78rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-item:last-child { border-bottom: none; }
+  .phase-item-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .phase-target {
+    padding: 0.7rem 1.2rem;
+    font-size: 1.2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  /* COUNTRY DETAIL */
+  .country-detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.2rem;
+  }
+  .detail-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .detail-kpi {
+    background: var(--ice);
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    border-left: 3px solid var(--saffron);
+  }
+  .detail-kpi.green { border-left-color: var(--green); }
+  .detail-kpi .val { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+  .detail-kpi .lbl { font-size: 0.67rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+
+  /* COUNTRY SELECT */
+  .country-selector {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .country-btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .country-btn:hover { border-color: var(--teal); color: var(--white); }
+  .country-btn.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+  /* UTILITY */
+  .mb-4 { margin-bottom: 1rem; }
+  .mb-6 { margin-bottom: 1.5rem; }
+  .mt-4 { margin-top: 1rem; }
+  .text-sm { font-size: 0.8rem; }
+  .text-xs { font-size: 0.72rem; }
+  .text-muted { color: var(--muted); }
+  .text-green { color: #4ADE80; }
+  .text-red { color: #F87171; }
+  .text-saffron { color: var(--saffron); }
+  .text-bold { font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .flex { display: flex; }
+  .justify-between { justify-content: space-between; }
+  .items-center { align-items: center; }
+  .gap-2 { gap: 0.5rem; }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .insight-strip { grid-template-columns: 1fr 1fr; }
+    .roadmap { grid-template-columns: 1fr; }
+    .hero-strip { flex-wrap: wrap; }
+    .nav-tabs { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="india-flag">
+      <div class="flag-saffron"></div>
+      <div class="flag-white"><span class="ashoka">⊙</span></div>
+      <div class="flag-green"></div>
+    </div>
+    <div>
+      <h1>INDIA EXPORT INTELLIGENCE</h1>
+      <span>Ministry of Commerce &amp; Industry | 2024-25</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('overview')">📊 Overview</div>
+    <div class="nav-tab" onclick="showPage('gap')">🎯 Opportunity Gap <span class="nav-badge">KEY</span></div>
+    <div class="nav-tab" onclick="showPage('countries')">🌍 Top 30 Markets</div>
+    <div class="nav-tab" onclick="showPage('industries')">🏭 Industries</div>
+    <div class="nav-tab" onclick="showPage('matrix')">⚡ Priority Matrix</div>
+    <div class="nav-tab" onclick="showPage('roadmap')">🚀 Roadmap</div>
+  </div>
+</nav>
+
+<!-- HERO KPIs -->
+<div class="hero-strip">
+  <div class="kpi-card orange">
+    <div class="kpi-val">$437B</div>
+    <div class="kpi-label">Merchandise Exports</div>
+    <div class="kpi-sub">FY 2023-24</div>
+  </div>
+  <div class="kpi-card green">
+    <div class="kpi-val">$341B</div>
+    <div class="kpi-label">Services Exports</div>
+    <div class="kpi-sub">FY 2023-24</div>
+  </div>
+  <div class="kpi-card teal">
+    <div class="kpi-val">$778B</div>
+    <div class="kpi-label">Total Exports</div>
+    <div class="kpi-sub">Goods + Services</div>
+  </div>
+  <div class="kpi-card gold">
+    <div class="kpi-val">$2T</div>
+    <div class="kpi-label">2030 Target</div>
+    <div class="kpi-sub">Viksit Bharat Vision</div>
+  </div>
+  <div class="kpi-card purple">
+    <div class="kpi-val">40+</div>
+    <div class="kpi-label">Countries: Not Top 10</div>
+    <div class="kpi-sub">Untapped opportunity</div>
+  </div>
+  <div class="kpi-card orange" style="border-left: 3px solid #4ADE80;">
+    <div class="kpi-val" style="color:#4ADE80;">$350B+</div>
+    <div class="kpi-label">Incremental Target</div>
+    <div class="kpi-sub">Top 30 countries by 2030</div>
+  </div>
+</div>
+
+<!-- ====== PAGE: OVERVIEW ====== -->
+<div id="page-overview" class="page active content">
+  <div class="section-header mb-4">
+    <div>
+      <div class="section-title">EXPORT PERFORMANCE OVERVIEW</div>
+      <div class="section-sub">Two-year trend analysis and sector breakdown</div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-6">
+    <div class="chart-card">
+      <div class="chart-title">Merchandise + Services Exports (USD Billion)</div>
+      <div class="chart-sub">FY 2021-22 to FY 2023-24 — Two-year trend</div>
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Export Destination Share (2023-24)</div>
+      <div class="chart-sub">India's top export markets by share</div>
+      <div class="chart-wrap">
+        <canvas id="destChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-6">
+    <div class="chart-card">
+      <div class="chart-title">Top Export Products (USD Billion)</div>
+      <div class="chart-sub">FY 2023-24 — Merchandise exports by category</div>
+      <div class="chart-wrap">
+        <canvas id="productChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Regional Share of India's Exports</div>
+      <div class="chart-sub">Where India's exports go by region</div>
+      <div class="chart-wrap">
+        <canvas id="regionChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: OPPORTUNITY GAP ====== -->
+<div id="page-gap" class="page content">
+  <div class="section-header mb-4">
+    <div>
+      <div class="section-title">OPPORTUNITY GAP ANALYSIS</div>
+      <div class="section-sub">Countries where India is NOT in Top 10 — combined market = $10+ Trillion</div>
+    </div>
+  </div>
+
+  <div class="insight-strip mb-6">
+    <div class="insight-box">
+      <div class="insight-val">$10.6T</div>
+      <div class="insight-label">Combined imports (Gap countries)</div>
+      <div class="insight-change">Markets where India &lt;1.5% share</div>
+    </div>
+    <div class="insight-box green-border">
+      <div class="insight-val">0.65%</div>
+      <div class="insight-label">Avg India share in gap markets</div>
+      <div class="insight-change">vs China's 15-25% in same markets</div>
+    </div>
+    <div class="insight-box teal-border">
+      <div class="insight-val">$65B</div>
+      <div class="insight-label">Potential from +1% share gain</div>
+      <div class="insight-change">Across top 10 gap countries</div>
+    </div>
+    <div class="insight-box purple-border">
+      <div class="insight-val">5 yrs</div>
+      <div class="insight-label">To reach Top 5 in key markets</div>
+      <div class="insight-change">With focused FTA + PLI strategy</div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-6">
+    <div class="chart-card">
+      <div class="chart-title">India's Share in Major Import Markets (%)</div>
+      <div class="chart-sub">Red = Not in Top 10 | Green = In Top 10</div>
+      <div class="chart-wrap tall">
+        <canvas id="shareChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Market Size vs India's Current Exports (USD B)</div>
+      <div class="chart-sub">Bubble size = gap potential | The bigger the gap, the bigger the opportunity</div>
+      <div class="chart-wrap tall">
+        <canvas id="gapBubble"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="gap-card">
+    <div class="gap-header">
+      <span>DETAILED GAP ANALYSIS — Countries Where India Is NOT In Top 10</span>
+      <span style="color:var(--saffron)">Combined Opportunity: $350B+ by 2030</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Total Imports</th>
+            <th>India Exports</th>
+            <th>India's Share</th>
+            <th>India's Rank</th>
+            <th>2030 Target</th>
+            <th>Opportunity</th>
+            <th>Key Sectors to Push</th>
+          </tr>
+        </thead>
+        <tbody id="gapTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: TOP 30 COUNTRIES ====== -->
+<div id="page-countries" class="page content">
+  <div class="section-header mb-4">
+    <div>
+      <div class="section-title">TOP 30 STRATEGIC TARGET COUNTRIES</div>
+      <div class="section-sub">Ranked by: Import size × India's share gap × Growth potential × Political feasibility</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCountries('all', this)">All 30</button>
+    <button class="filter-btn" onclick="filterCountries('tier1', this)">⭐⭐⭐ Tier 1 Priority</button>
+    <button class="filter-btn" onclick="filterCountries('tier2', this)">⭐⭐ Tier 2</button>
+    <button class="filter-btn" onclick="filterCountries('tier3', this)">⭐ Tier 3</button>
+    <button class="filter-btn" onclick="filterCountries('notTop10', this)">Not in Top 10</button>
+    <button class="filter-btn" onclick="filterCountries('inTop10', this)">Already in Top 10</button>
+  </div>
+
+  <div style="background:var(--white);border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+    <table class="data-table" id="countryTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Country</th>
+          <th>Market Size</th>
+          <th>India's Share</th>
+          <th>India Export</th>
+          <th>India's Rank</th>
+          <th>2030 Target</th>
+          <th>Growth</th>
+          <th>Priority</th>
+          <th>Key Sectors</th>
+        </tr>
+      </thead>
+      <tbody id="countryTableBody">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====== PAGE: INDUSTRIES ====== -->
+<div id="page-industries" class="page content">
+  <div class="section-header mb-4">
+    <div>
+      <div class="section-title">INDUSTRY DEEP DIVE</div>
+      <div class="section-sub">Click a sector to explore country-wise opportunity</div>
+    </div>
+  </div>
+
+  <div class="industry-grid" id="industryCards"></div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-title" id="industryChartTitle">Select an Industry Above</div>
+      <div class="chart-sub">Country-wise current exports vs 2030 potential</div>
+      <div class="chart-wrap tall">
+        <canvas id="industryChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Electronics: Fastest Growing Sector</div>
+      <div class="chart-sub">Export trajectory with PLI boost (USD Billion)</div>
+      <div class="chart-wrap tall">
+        <canvas id="electronicsChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: MATRIX ====== -->
+<div id="page-matrix" class="page content">
+  <div class="section-header mb-4">
+    <div>
+      <div class="section-title">INDUSTRY PRIORITY MATRIX</div>
+      <div class="section-sub">Market opportunity vs India's competitive advantage</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card" style="padding:0;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;height:420px;">
+        <div class="quadrant q2">
+          <div class="q-label">🔨 BUILD — Priority 2<br><small style="font-weight:400;color:#999;font-size:0.6rem">High Opportunity, Low Advantage</small></div>
+          <div class="q-item">📱 Semiconductors</div>
+          <div class="q-item">🔋 Battery/EV Components</div>
+          <div class="q-item">✈️ Aerospace & Defence</div>
+          <div class="q-item">🛢️ Petrochemicals (value-add)</div>
+          <div class="q-item">🌿 Technical Textiles</div>
+          <div class="q-item">🏗️ Green Hydrogen Tech</div>
+        </div>
+        <div class="quadrant q1">
+          <div class="q-label">🚀 SCALE UP — Priority 1<br><small style="font-weight:400;color:#999;font-size:0.6rem">High Opportunity, High Advantage</small></div>
+          <div class="q-item">✅ Engineering Goods ($109B)</div>
+          <div class="q-item">✅ Pharmaceuticals ($25B)</div>
+          <div class="q-item">✅ Specialty Chemicals ($26B)</div>
+          <div class="q-item">✅ IT/Software Services ($200B+)</div>
+          <div class="q-item">✅ Electronics — Mobile ($29B)</div>
+          <div class="q-item">✅ Organic Chemicals</div>
+        </div>
+        <div class="quadrant q3">
+          <div class="q-label">🎯 SELECTIVE — Priority 4<br><small style="font-weight:400;color:#999;font-size:0.6rem">Low Opportunity, Low Advantage</small></div>
+          <div class="q-item">🪡 Conventional Textiles</div>
+          <div class="q-item">🌾 Raw Agri Commodities</div>
+          <div class="q-item">⛏️ Iron Ore (raw)</div>
+          <div class="q-item">🧵 Low-value garments</div>
+          <div class="q-item">🪵 Basic Leather Goods</div>
+        </div>
+        <div class="quadrant q4">
+          <div class="q-label">🛡️ DEFEND — Priority 3<br><small style="font-weight:400;color:#999;font-size:0.6rem">Lower Opportunity, High Advantage</small></div>
+          <div class="q-item">💎 Gems & Jewelry ($35B)</div>
+          <div class="q-item">🍚 Rice & Basmati ($7B)</div>
+          <div class="q-item">🌶️ Spices ($4B)</div>
+          <div class="q-item">📦 Plastics ($12B)</div>
+          <div class="q-item">🏗️ Steel Products ($14B)</div>
+          <div class="q-item">🐟 Marine Products ($7B)</div>
+        </div>
+      </div>
+      <div style="background:#F8FAFC;padding:0.5rem 1rem;font-size:0.65rem;color:var(--slate);text-align:center;border-top:1px solid var(--border);">
+        ← Low Competitive Advantage → High →
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Sector Growth Rates (YoY %)</div>
+      <div class="chart-sub">Electronics is fastest growing; Textiles recovery underway</div>
+      <div class="chart-wrap">
+        <canvas id="growthChart"></canvas>
+      </div>
+      <div style="margin-top:1rem">
+        <div class="chart-title">Sector Export Values 2023-24</div>
+        <div class="chart-sub">USD Billion — Engineering leads at $109B</div>
+        <div class="chart-wrap short">
+          <canvas id="sectorValueChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: ROADMAP ====== -->
+<div id="page-roadmap" class="page content">
+  <div class="section-header mb-4">
+    <div>
+      <div class="section-title">5-YEAR EXPORT ROADMAP</div>
+      <div class="section-sub">Phase-wise strategy to $1 Trillion in merchandise exports by 2030</div>
+    </div>
+  </div>
+
+  <div class="insight-strip mb-6">
+    <div class="insight-box">
+      <div class="insight-val">$437B</div>
+      <div class="insight-label">Merchandise Baseline</div>
+      <div class="insight-change">FY 2023-24</div>
+    </div>
+    <div class="insight-box green-border">
+      <div class="insight-val">$500B</div>
+      <div class="insight-label">Phase 1 Target</div>
+      <div class="insight-change">FY 2025-26</div>
+    </div>
+    <div class="insight-box teal-border">
+      <div class="insight-val">$700B</div>
+      <div class="insight-label">Phase 2 Target</div>
+      <div class="insight-change">FY 2027-28</div>
+    </div>
+    <div class="insight-box purple-border">
+      <div class="insight-val">$1T</div>
+      <div class="insight-label">Phase 3 Target</div>
+      <div class="insight-change">FY 2029-30</div>
+    </div>
+  </div>
+
+  <div class="roadmap mb-6">
+    <div class="roadmap-phase">
+      <div class="phase-header" style="background:var(--saffron);color:var(--navy)">
+        <div style="font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:1px">PHASE 1 — FOUNDATION</div>
+        <div style="font-size:0.75rem;opacity:0.8">2024-25 to 2025-26</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--saffron)"></div>Activate UK FTA, GCC, Canada FTA negotiations aggressively</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--saffron)"></div>100 new FDA/EMA pharma approvals — fast-track clearance</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--saffron)"></div>Full Electronics PLI disbursement — no delays</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--saffron)"></div>Export credit rates at par with Chinese competition</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--saffron)"></div>50 new trade offices/desks in priority markets</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--saffron)"></div>India@WTO — push for better market access terms</div>
+      </div>
+      <div class="phase-target" style="background:#FFF7ED;color:var(--navy)">🎯 TARGET: $500B</div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-header" style="background:var(--teal)">
+        <div style="font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:1px">PHASE 2 — ACCELERATION</div>
+        <div style="font-size:0.75rem;opacity:0.8">2025-26 to 2027-28</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--teal)"></div>Reach Top 5 in USA, UK, UAE, Netherlands</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--teal)"></div>Enter Top 10 in Germany, Japan, South Korea, France</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--teal)"></div>Electronics exports cross $70B milestone</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--teal)"></div>Pharmaceuticals cross $45B — biosimilars push</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--teal)"></div>Defence exports reach $5B</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--teal)"></div>Africa — build $30B export corridor</div>
+      </div>
+      <div class="phase-target" style="background:#E0F7FA;color:var(--navy)">🎯 TARGET: $700B</div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-header" style="background:var(--green)">
+        <div style="font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:1px">PHASE 3 — DOMINANCE</div>
+        <div style="font-size:0.75rem;opacity:0.8">2027-28 to 2029-30</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--green)"></div>$1T merchandise target: India joins elite export club</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--green)"></div>Top 5 partner in 20+ major economies</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--green)"></div>Semiconductor exports begin ($2B+ by 2030)</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--green)"></div>Embedded in global aerospace supply chains</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--green)"></div>India = world's #2 services exporter</div>
+        <div class="phase-item"><div class="phase-item-dot" style="background:var(--green)"></div>Total exports (goods+services) reach $2 Trillion</div>
+      </div>
+      <div class="phase-target" style="background:#E8F5E9;color:var(--navy)">🎯 TARGET: $1T Merchandise</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Export Growth Trajectory to $1 Trillion (USD Billion)</div>
+    <div class="chart-sub">Phase-wise projection — merchandise exports with PLI and FTA acceleration</div>
+    <div class="chart-wrap">
+      <canvas id="trajectoryChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const countryData = [
+  { rank:1, name:"Germany", flag:"🇩🇪", mktSize:"$1,400B", mktVal:1400, indiaShare:"0.65%", shareVal:0.65, indiaExport:"$9B", exportVal:9, indiaRank:"~25th", target:"$30B", targetVal:30, growth:"+15%", tier:"tier1", inTop10:false, sectors:"Pharma, Engineering, Textiles, IT" },
+  { rank:2, name:"Japan", flag:"🇯🇵", mktSize:"$930B", mktVal:930, indiaShare:"0.55%", shareVal:0.55, indiaExport:"$5.1B", exportVal:5.1, indiaRank:"~28th", target:"$20B", targetVal:20, growth:"+18%", tier:"tier1", inTop10:false, sectors:"Pharma, Chemicals, Seafood, IT" },
+  { rank:3, name:"China", flag:"🇨🇳", mktSize:"$2,700B", mktVal:2700, indiaShare:"0.62%", shareVal:0.62, indiaExport:"$16.7B", exportVal:16.7, indiaRank:"~35th", target:"$60B", targetVal:60, growth:"+20%", tier:"tier1", inTop10:false, sectors:"Pharma API, Chemicals, Agri, Iron" },
+  { rank:4, name:"South Korea", flag:"🇰🇷", mktSize:"$730B", mktVal:730, indiaShare:"0.74%", shareVal:0.74, indiaExport:"$5.4B", exportVal:5.4, indiaRank:"~20th", target:"$18B", targetVal:18, growth:"+16%", tier:"tier1", inTop10:false, sectors:"Engineering, Auto, Chemicals, Steel" },
+  { rank:5, name:"France", flag:"🇫🇷", mktSize:"$800B", mktVal:800, indiaShare:"0.72%", shareVal:0.72, indiaExport:"$5.8B", exportVal:5.8, indiaRank:"~18th", target:"$18B", targetVal:18, growth:"+14%", tier:"tier1", inTop10:false, sectors:"Pharma, Textiles, Chemicals, IT" },
+  { rank:6, name:"USA", flag:"🇺🇸", mktSize:"$3,100B", mktVal:3100, indiaShare:"2.7%", shareVal:2.7, indiaExport:"$78B", exportVal:78, indiaRank:"#8", target:"$150B", targetVal:150, growth:"+8%", tier:"tier2", inTop10:true, sectors:"IT, Pharma, Engineering, Gems, Textiles" },
+  { rank:7, name:"Italy", flag:"🇮🇹", mktSize:"$550B", mktVal:550, indiaShare:"0.76%", shareVal:0.76, indiaExport:"$4.2B", exportVal:4.2, indiaRank:"~17th", target:"$15B", targetVal:15, growth:"+17%", tier:"tier2", inTop10:false, sectors:"Textiles, Engineering, Gems, Chemicals" },
+  { rank:8, name:"Canada", flag:"🇨🇦", mktSize:"$560B", mktVal:560, indiaShare:"0.82%", shareVal:0.82, indiaExport:"$4.6B", exportVal:4.6, indiaRank:"~15th", target:"$14B", targetVal:14, growth:"+15%", tier:"tier2", inTop10:false, sectors:"Pharma, Gems, Machinery, IT" },
+  { rank:9, name:"Spain", flag:"🇪🇸", mktSize:"$450B", mktVal:450, indiaShare:"0.69%", shareVal:0.69, indiaExport:"$3.1B", exportVal:3.1, indiaRank:"~18th", target:"$12B", targetVal:12, growth:"+18%", tier:"tier2", inTop10:false, sectors:"Textiles, Chemicals, Pharma, Gems" },
+  { rank:10, name:"Mexico", flag:"🇲🇽", mktSize:"$500B", mktVal:500, indiaShare:"0.58%", shareVal:0.58, indiaExport:"$2.9B", exportVal:2.9, indiaRank:"~20th", target:"$12B", targetVal:12, growth:"+20%", tier:"tier2", inTop10:false, sectors:"Electronics, Chemicals, Textiles" },
+  { rank:11, name:"Brazil", flag:"🇧🇷", mktSize:"$230B", mktVal:230, indiaShare:"1.4%", shareVal:1.4, indiaExport:"$3.2B", exportVal:3.2, indiaRank:"~12th", target:"$10B", targetVal:10, growth:"+18%", tier:"tier2", inTop10:false, sectors:"Pharma, Chemicals, Machinery" },
+  { rank:12, name:"Poland", flag:"🇵🇱", mktSize:"$310B", mktVal:310, indiaShare:"0.45%", shareVal:0.45, indiaExport:"$1.4B", exportVal:1.4, indiaRank:"~22nd", target:"$8B", targetVal:8, growth:"+25%", tier:"tier2", inTop10:false, sectors:"Chemicals, Pharma, Machinery" },
+  { rank:13, name:"Australia", flag:"🇦🇺", mktSize:"$320B", mktVal:320, indiaShare:"2.0%", shareVal:2.0, indiaExport:"$6.5B", exportVal:6.5, indiaRank:"~9th", target:"$15B", targetVal:15, growth:"+12%", tier:"tier3", inTop10:true, sectors:"Pharma, IT, Textiles, Agri" },
+  { rank:14, name:"UAE", flag:"🇦🇪", mktSize:"$350B", mktVal:350, indiaShare:"7.5%", shareVal:7.5, indiaExport:"$35B", exportVal:35, indiaRank:"#3", target:"$60B", targetVal:60, growth:"+10%", tier:"tier3", inTop10:true, sectors:"All sectors — gateway to MENA" },
+  { rank:15, name:"UK", flag:"🇬🇧", mktSize:"$820B", mktVal:820, indiaShare:"1.9%", shareVal:1.9, indiaExport:"$16B", exportVal:16, indiaRank:"#10", target:"$35B", targetVal:35, growth:"+12%", tier:"tier3", inTop10:true, sectors:"FTA signed — Pharma, IT, Gems, Engineering" },
+  { rank:16, name:"Netherlands", flag:"🇳🇱", mktSize:"$1,000B", mktVal:1000, indiaShare:"2.0%", shareVal:2.0, indiaExport:"$20B", exportVal:20, indiaRank:"#6", target:"$40B", targetVal:40, growth:"+11%", tier:"tier3", inTop10:true, sectors:"Petroleum, Gems, Chemicals, EU gateway" },
+  { rank:17, name:"Belgium", flag:"🇧🇪", mktSize:"$520B", mktVal:520, indiaShare:"0.8%", shareVal:0.8, indiaExport:"$4.2B", exportVal:4.2, indiaRank:"~14th", target:"$12B", targetVal:12, growth:"+14%", tier:"tier3", inTop10:false, sectors:"Diamonds, Chemicals, Pharma" },
+  { rank:18, name:"Saudi Arabia", flag:"🇸🇦", mktSize:"$220B", mktVal:220, indiaShare:"5.0%", shareVal:5.0, indiaExport:"$11B", exportVal:11, indiaRank:"#5", target:"$25B", targetVal:25, growth:"+10%", tier:"tier3", inTop10:true, sectors:"Machinery, Food, IT, Construction" },
+  { rank:19, name:"Indonesia", flag:"🇮🇩", mktSize:"$220B", mktVal:220, indiaShare:"4.5%", shareVal:4.5, indiaExport:"$9.9B", exportVal:9.9, indiaRank:"~7th", target:"$22B", targetVal:22, growth:"+12%", tier:"tier3", inTop10:true, sectors:"Machinery, Chemicals, Steel, Cotton" },
+  { rank:20, name:"Vietnam", flag:"🇻🇳", mktSize:"$370B", mktVal:370, indiaShare:"2.1%", shareVal:2.1, indiaExport:"$7.8B", exportVal:7.8, indiaRank:"~9th", target:"$18B", targetVal:18, growth:"+15%", tier:"tier3", inTop10:true, sectors:"Cotton, Machinery, Chemicals" },
+  { rank:21, name:"Turkey", flag:"🇹🇷", mktSize:"$280B", mktVal:280, indiaShare:"1.0%", shareVal:1.0, indiaExport:"$2.8B", exportVal:2.8, indiaRank:"~14th", target:"$10B", targetVal:10, growth:"+20%", tier:"tier3", inTop10:false, sectors:"Textiles, Chemicals, Gems, Engineering" },
+  { rank:22, name:"Nigeria", flag:"🇳🇬", mktSize:"$60B", mktVal:60, indiaShare:"8.0%", shareVal:8.0, indiaExport:"$4.8B", exportVal:4.8, indiaRank:"#4", target:"$10B", targetVal:10, growth:"+12%", tier:"tier3", inTop10:true, sectors:"Pharma, Machinery, Food, IT" },
+  { rank:23, name:"South Africa", flag:"🇿🇦", mktSize:"$100B", mktVal:100, indiaShare:"4.5%", shareVal:4.5, indiaExport:"$4.5B", exportVal:4.5, indiaRank:"#5", target:"$10B", targetVal:10, growth:"+12%", tier:"tier3", inTop10:true, sectors:"Pharma, Machinery, Chemicals" },
+  { rank:24, name:"Egypt", flag:"🇪🇬", mktSize:"$85B", mktVal:85, indiaShare:"5.0%", shareVal:5.0, indiaExport:"$4.3B", exportVal:4.3, indiaRank:"#4", target:"$10B", targetVal:10, growth:"+14%", tier:"tier3", inTop10:true, sectors:"Pharma, Engineering, Cotton, Food" },
+  { rank:25, name:"Malaysia", flag:"🇲🇾", mktSize:"$220B", mktVal:220, indiaShare:"4.0%", shareVal:4.0, indiaExport:"$8.8B", exportVal:8.8, indiaRank:"#7", target:"$18B", targetVal:18, growth:"+12%", tier:"tier3", inTop10:true, sectors:"Chemicals, Machinery, Petroleum" },
+  { rank:26, name:"Thailand", flag:"🇹🇭", mktSize:"$250B", mktVal:250, indiaShare:"3.5%", shareVal:3.5, indiaExport:"$8.8B", exportVal:8.8, indiaRank:"~8th", target:"$18B", targetVal:18, growth:"+13%", tier:"tier3", inTop10:true, sectors:"Chemicals, Steel, Gems, Machinery" },
+  { rank:27, name:"Russia", flag:"🇷🇺", mktSize:"$280B", mktVal:280, indiaShare:"3.5%", shareVal:3.5, indiaExport:"$9.8B", exportVal:9.8, indiaRank:"~7th", target:"$20B", targetVal:20, growth:"+15%", tier:"tier3", inTop10:true, sectors:"Pharma, Machinery, Agri, Defence" },
+  { rank:28, name:"Singapore", flag:"🇸🇬", mktSize:"$480B", mktVal:480, indiaShare:"2.5%", shareVal:2.5, indiaExport:"$12B", exportVal:12, indiaRank:"#7", target:"$22B", targetVal:22, growth:"+11%", tier:"tier3", inTop10:true, sectors:"Petroleum, IT, Chemicals, Gold" },
+  { rank:29, name:"Argentina", flag:"🇦🇷", mktSize:"$65B", mktVal:65, indiaShare:"1.1%", shareVal:1.1, indiaExport:"$0.7B", exportVal:0.7, indiaRank:"~14th", target:"$4B", targetVal:4, growth:"+22%", tier:"tier3", inTop10:false, sectors:"Pharma, Chemicals, Mining Equipment" },
+  { rank:30, name:"Chile", flag:"🇨🇱", mktSize:"$80B", mktVal:80, indiaShare:"0.8%", shareVal:0.8, indiaExport:"$0.6B", exportVal:0.6, indiaRank:"~18th", target:"$4B", targetVal:4, growth:"+22%", tier:"tier3", inTop10:false, sectors:"Pharma, Mining equipment, IT" },
+];
+
+const industries = [
+  { name: "Engineering Goods", current: 109, target: 180, growth: 8, color: "#FF9933", icon: "⚙️", markets: ["USA","UAE","Germany","UK","Singapore","Italy","Brazil"], currentVals: [22,14,8.5,6.2,5.1,4.2,3.8], targetVals: [45,20,25,15,10,12,10] },
+  { name: "Pharmaceuticals", current: 25, target: 65, growth: 18, color: "#0891B2", icon: "💊", markets: ["USA","UK","S.Africa","Russia","Nigeria","Brazil","Germany"], currentVals: [8.5,2.3,1.1,1.0,0.7,0.5,0.4], targetVals: [18,5,2.5,2.5,2,2,3] },
+  { name: "Electronics", current: 29, target: 120, growth: 23, color: "#7C3AED", icon: "📱", markets: ["USA","UAE","Netherlands","UK","Germany","China","Others"], currentVals: [9.3,4.1,3.2,2.3,1.7,1.5,7.0], targetVals: [35,12,10,8,7,6,42] },
+  { name: "Textiles", current: 35, target: 65, growth: 9, color: "#EA580C", icon: "🪡", markets: ["USA","UAE","UK","Germany","Netherlands","Bangladesh","Italy"], currentVals: [4.1,3.2,1.9,1.2,0.8,1.8,0.7], targetVals: [8,5,4,3,2,3,2] },
+  { name: "Chemicals", current: 26, target: 55, growth: 12, color: "#138808", icon: "🧪", markets: ["USA","China","UAE","Germany","Brazil","Netherlands","Belgium"], currentVals: [4.2,3.8,2.9,1.1,0.9,0.8,0.7], targetVals: [8,10,5,3,3,2,2] },
+  { name: "Gems & Jewelry", current: 35, target: 50, growth: 5, color: "#F59E0B", icon: "💎", markets: ["USA","UAE","Hong Kong","Belgium","UK","Singapore","Japan"], currentVals: [9.1,7.2,4.8,3.2,2.1,1.9,1.1], targetVals: [14,10,7,5,4,3,3] },
+];
+
+let industryChart = null;
+
+// ===== RENDER FUNCTIONS =====
+
+function renderGapTable() {
+  const gapCountries = countryData.filter(c => !c.inTop10);
+  const body = document.getElementById('gapTableBody');
+  body.innerHTML = gapCountries.map(c => `
+    <tr>
+      <td><strong>${c.flag} ${c.name}</strong></td>
+      <td class="mono text-bold">${c.mktSize}</td>
+      <td class="mono">${c.indiaExport}</td>
+      <td><span class="badge red">${c.indiaShare}</span></td>
+      <td class="text-muted">${c.indiaRank}</td>
+      <td><span class="badge green">${c.target}</span></td>
+      <td>
+        <div class="progress-bar-wide" style="width:120px">
+          <div class="progress-fill-wide" style="width:${Math.min((c.exportVal/c.targetVal)*100, 100)}%;background:var(--saffron)"></div>
+        </div>
+        <div style="font-size:0.65rem;color:var(--slate);margin-top:2px">${Math.round((c.exportVal/c.targetVal)*100)}% of target</div>
+      </td>
+      <td style="font-size:0.72rem;color:var(--text)">${c.sectors}</td>
+    </tr>
+  `).join('');
+}
+
+function renderCountryTable(filter='all') {
+  const filtered = filter === 'all' ? countryData :
+    filter === 'notTop10' ? countryData.filter(c => !c.inTop10) :
+    filter === 'inTop10' ? countryData.filter(c => c.inTop10) :
+    countryData.filter(c => c.tier === filter);
+
+  const body = document.getElementById('countryTableBody');
+  body.innerHTML = filtered.map((c, i) => `
+    <tr class="${c.tier}">
+      <td><div class="rank-badge ${c.tier}">${c.rank}</div></td>
+      <td><strong>${c.flag} ${c.name}</strong></td>
+      <td class="mono">${c.mktSize}</td>
+      <td><span class="badge ${c.shareVal < 1.0 ? 'red' : c.shareVal < 3 ? 'orange' : 'green'}">${c.indiaShare}</span></td>
+      <td class="mono text-bold">${c.indiaExport}</td>
+      <td class="text-muted">${c.indiaRank}</td>
+      <td><span class="badge green">${c.target}</span></td>
+      <td style="color:${c.growth.includes('+') ? '#16A34A' : '#DC2626'};font-family:'JetBrains Mono';font-size:0.72rem">${c.growth}</td>
+      <td><div class="stars">${c.tier==='tier1' ? '★★★' : c.tier==='tier2' ? '★★' : '★'}</div></td>
+      <td style="font-size:0.7rem;color:var(--slate);max-width:200px">${c.sectors}</td>
+    </tr>
+  `).join('');
+}
+
+function filterCountries(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCountryTable(filter);
+}
+
+function renderIndustryCards() {
+  const container = document.getElementById('industryCards');
+  container.innerHTML = industries.map((ind, i) => `
+    <div class="industry-card ${i===0?'active':''}" onclick="selectIndustry(${i}, this)">
+      <div class="accent-bar" style="background:${ind.color}"></div>
+      <div style="font-size:1.5rem;margin-bottom:0.3rem">${ind.icon}</div>
+      <div class="industry-name">${ind.name}</div>
+      <div class="industry-meta">
+        <div class="industry-meta-item">Current: <strong>$${ind.current}B</strong></div>
+        <div class="industry-meta-item">Target: <strong>$${ind.target}B</strong></div>
+        <div class="industry-meta-item">Growth: <strong style="color:#16A34A">+${ind.growth}%</strong></div>
+      </div>
+      <div class="industry-progress-row">
+        <span>Progress to target</span>
+        <span style="color:${ind.color};font-weight:700">${Math.round((ind.current/ind.target)*100)}%</span>
+      </div>
+      <div class="progress-bar-wide">
+        <div class="progress-fill-wide" style="width:${(ind.current/ind.target)*100}%;background:${ind.color}"></div>
+      </div>
+    </div>
+  `).join('');
+  selectIndustry(0, container.querySelector('.industry-card'));
+}
+
+function selectIndustry(idx, el) {
+  document.querySelectorAll('.industry-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const ind = industries[idx];
+  document.getElementById('industryChartTitle').textContent = `${ind.icon} ${ind.name} — Country Opportunities`;
+  if (industryChart) industryChart.destroy();
+  const ctx = document.getElementById('industryChart').getContext('2d');
+  industryChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ind.markets,
+      datasets: [
+        { label: 'Current (USD B)', data: ind.currentVals, backgroundColor: ind.color + 'CC', borderRadius: 4 },
+        { label: '2030 Target (USD B)', data: ind.targetVals, backgroundColor: '#CBD5E1', borderRadius: 4 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => '$' + v + 'B' } }
+      }
+    }
+  });
+}
+
+// ===== CHARTS =====
+function initCharts() {
+  // Trend chart
+  new Chart(document.getElementById('trendChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2021-22', '2022-23', '2023-24'],
+      datasets: [
+        { label: 'Merchandise Exports', data: [422, 447, 437], backgroundColor: '#FF993399', borderRadius: 6 },
+        { label: 'Services Exports', data: [254, 322, 341], backgroundColor: '#0891B299', borderRadius: 6 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        x: { grid: { display: false }, stacked: false },
+        y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => '$' + v + 'B' } }
+      }
+    }
+  });
+
+  // Destination donut
+  new Chart(document.getElementById('destChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['USA (18%)', 'UAE (8%)', 'Netherlands (4.5%)', 'UK (3.7%)', 'Bangladesh (3.2%)', 'China (3.8%)', 'Singapore (2.7%)', 'Others (56%)'],
+      datasets: [{ data: [18, 8, 4.5, 3.7, 3.2, 3.8, 2.7, 56], backgroundColor: ['#0D1B2A','#FF9933','#0891B2','#138808','#7C3AED','#EA580C','#F59E0B','#CBD5E1'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { size: 10 }, boxWidth: 12 } } } }
+  });
+
+  // Products bar
+  new Chart(document.getElementById('productChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Engineering','Petro Products','Gems & Jewelry','Electronic Gds','Textiles','Chemicals','Pharma','Agri Products','Rice','Plastics'],
+      datasets: [{ label: 'USD Billion', data: [109, 96, 35, 29, 35, 26, 25, 22, 10, 12], backgroundColor: ['#FF9933','#0D1B2A','#F59E0B','#7C3AED','#EA580C','#138808','#0891B2','#4ADE80','#67E8F9','#CBD5E1'], borderRadius: 4 }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#F1F5F9' }, ticks: { callback: v => '$' + v + 'B' } }, y: { grid: { display: false } } } }
+  });
+
+  // Region pie
+  new Chart(document.getElementById('regionChart'), {
+    type: 'pie',
+    data: {
+      labels: ['North America (21%)', 'Europe (18%)', 'Middle East (16%)', 'Asia-Pacific (22%)', 'ASEAN (12%)', 'Africa (7%)', 'LATAM (4%)'],
+      datasets: [{ data: [21, 18, 16, 22, 12, 7, 4], backgroundColor: ['#0D1B2A','#FF9933','#0891B2','#138808','#7C3AED','#EA580C','#CBD5E1'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { size: 10 }, boxWidth: 12 } } } }
+  });
+
+  // Share chart (gap page)
+  const shareLabels = ['USA','UAE','UK','Netherlands','Bangladesh','Australia','Indonesia','Singapore','S.Arabia','Vietnam','Germany','France','S.Korea','Japan','Italy','Canada','China','Spain','Belgium','Mexico','Poland'];
+  const shareVals = [2.7,7.5,1.9,2.0,14.5,2.0,4.5,2.5,5.0,2.1,0.65,0.72,0.74,0.55,0.76,0.82,0.62,0.69,0.8,0.58,0.45];
+  const isTop10 = [true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false];
+  new Chart(document.getElementById('shareChart'), {
+    type: 'bar',
+    data: {
+      labels: shareLabels,
+      datasets: [{ label: "India's Import Share (%)", data: shareVals, backgroundColor: shareVals.map((v,i) => isTop10[i] ? '#138808CC' : '#DC2626CC'), borderRadius: 4 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '%' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+    }
+  });
+
+  // Gap bubble
+  const tier1Data = countryData.slice(0,5);
+  new Chart(document.getElementById('gapBubble'), {
+    type: 'bubble',
+    data: {
+      datasets: [
+        {
+          label: 'Not in Top 10',
+          data: countryData.filter(c => !c.inTop10).map(c => ({ x: c.mktVal/100, y: c.shareVal, r: Math.max(6, (c.targetVal - c.exportVal) / 4) })),
+          backgroundColor: '#DC262688', borderColor: '#DC2626'
+        },
+        {
+          label: 'In Top 10',
+          data: countryData.filter(c => c.inTop10).map(c => ({ x: c.mktVal/100, y: c.shareVal, r: Math.max(6, (c.targetVal - c.exportVal) / 4) })),
+          backgroundColor: '#13880888', borderColor: '#138808'
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        x: { title: { display: true, text: 'Market Size (x100 USD B)' }, grid: { color: '#F1F5F9' } },
+        y: { title: { display: true, text: "India's Share (%)" }, grid: { color: '#F1F5F9' } }
+      }
+    }
+  });
+
+  // Industry growth
+  new Chart(document.getElementById('growthChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Electronics','Defence','Pharma','Engineering','Chemicals','Gems','Textiles','Agri','Petroleum'],
+      datasets: [{ label: 'YoY Growth %', data: [23,35,18,8,12,5,9,11,-3], backgroundColor: ['#7C3AED','#EA580C','#0891B2','#FF9933','#138808','#F59E0B','#EA580C','#4ADE80','#94A3B8'], borderRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '%' } } } }
+  });
+
+  // Sector values
+  new Chart(document.getElementById('sectorValueChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Engineering','Petro','Gems','Textiles','Chemicals','Electronics','Pharma'],
+      datasets: [{ data: [109,96,35,35,26,29,25], backgroundColor: ['#FF9933','#0D1B2A','#F59E0B','#EA580C','#138808','#7C3AED','#0891B2'], borderRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => '$' + v + 'B' } } } }
+  });
+
+  // Electronics trajectory
+  new Chart(document.getElementById('electronicsChart'), {
+    type: 'line',
+    data: {
+      labels: ['2019-20','2020-21','2021-22','2022-23','2023-24','2024-25E','2025-26E','2026-27E','2029-30E'],
+      datasets: [{
+        label: 'Electronics Exports (USD B)',
+        data: [11.7, 11.4, 15.1, 23.6, 29.1, 38, 52, 70, 120],
+        borderColor: '#7C3AED', backgroundColor: '#7C3AED22',
+        borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#7C3AED',
+        fill: true, tension: 0.4
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => '$' + v + 'B' } } } }
+  });
+
+  // Trajectory chart (roadmap)
+  new Chart(document.getElementById('trajectoryChart'), {
+    type: 'line',
+    data: {
+      labels: ['2022-23','2023-24','2024-25E','2025-26E','2026-27E','2027-28E','2028-29E','2029-30E'],
+      datasets: [
+        { label: 'Merchandise Exports', data: [447,437,460,500,560,630,720,1000], borderColor: '#FF9933', backgroundColor: '#FF993311', borderWidth: 3, pointRadius: 6, fill: true, tension: 0.4 },
+        { label: 'Services Exports', data: [322,341,370,400,440,490,540,600], borderColor: '#0891B2', backgroundColor: '#0891B211', borderWidth: 3, pointRadius: 6, fill: true, tension: 0.4 },
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => '$' + v + 'B' } } } }
+  });
+}
+
+// ===== NAV =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderGapTable();
+  renderCountryTable();
+  renderIndustryCards();
+  initCharts();
+});
+</script>
+</body>
+</html>

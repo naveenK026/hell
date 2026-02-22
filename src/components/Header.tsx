@@ -42,8 +42,8 @@ export function Header() {
             <Link href="#comparison" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
               Why Us
             </Link>
-            <Link href="#pricing" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
-              Pricing
+            <Link href="/India_Export_Dashboard.html" className="text-[#1A1A1A] hover:text-[#0F3D39] text-sm font-medium transition">
+              Report
             </Link>
             {/* Resources Dropdown */}
             <div className="relative group">
@@ -118,8 +118,8 @@ export function Header() {
             <Link href="#comparison" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
               Why Us
             </Link>
-            <Link href="#pricing" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
-              Pricing
+            <Link href="/India_Export_Dashboard.html" className="block px-4 py-2 text-[#1A1A1A] hover:bg-[#E6E4D9] rounded">
+              Report
             </Link>
             {/* Mobile Resources Menu */}
             <div>
